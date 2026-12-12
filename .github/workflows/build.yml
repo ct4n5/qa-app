@@ -6,11 +6,17 @@ on:
   pull_request:
   workflow_dispatch:
 
+# 公開リポジトリなので、ワークフローに渡すトークンは読み取り専用にしておく
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate qa.json
+        run: python3 scripts/validate_qa.py
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
