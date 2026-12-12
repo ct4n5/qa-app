@@ -1,4 +1,4 @@
-package com.ct4n5.ccqa
+package com.m4n.ccqa
 
 import android.os.Build
 import android.os.Bundle
