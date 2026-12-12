@@ -40,6 +40,11 @@ Q&A は `app/src/main/assets/qa.json` に分離してある。
 - `checked` から90日を過ぎた項目は、アプリ上で「要再確認」と赤く表示される
 - 形式チェック：`python3 scripts/validate_qa.py`（CI でも実行）
 
+## プライバシー
+- アプリが通信するのは、起動時に `raw.githubusercontent.com` から `qa.json` を1回取得することだけ（HTTPS）
+- 端末の情報やユーザーの操作を送る処理、解析・広告SDKはない。GitHub 側には通常のWebアクセスと同じくIPアドレス等が届く
+- 端末に保存するのは取得した `qa.json` のキャッシュだけ
+
 ## 構成
 - `QaData.kt` … JSON 読み込み・GitHub からの取得とキャッシュ・検索
 - `MainActivity.kt` … UI（Navigation ライブラリなし、状態で画面切替）

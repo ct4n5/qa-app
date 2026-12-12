@@ -6,6 +6,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+# 公開リポジトリなので、ワークフローに渡すトークンは読み取り専用にしておく
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest

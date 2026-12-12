@@ -5,3 +5,18 @@ local.properties
 .idea/
 *.iml
 .DS_Store
+.kotlin/
+captures/
+*.apk
+*.aab
+
+# 署名鍵・秘密情報（公開リポジトリに入れない）
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+signing.properties
+google-services.json
+.env
+.env.*
