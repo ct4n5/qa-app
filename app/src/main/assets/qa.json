@@ -1,5 +1,6 @@
 {
-  "version": "2026-12",
+  "schema": 2,
+  "updated": "2026-12-11",
   "source": "https://code.claude.com/docs/ja/features-overview",
   "categories": [
     {
@@ -10,22 +11,30 @@
         {
           "q": "Claude Code の機能は、ざっくり何層に分かれている？",
           "a": "3層で考えると整理しやすいです。\n\n◆ 常に効くもの：CLAUDE.md、出力スタイル\n◆ 必要なときに呼ぶもの：スキル、サブエージェント、MCP\n◆ イベントで勝手に動くもの：フック\n\nプラグインはこれらを箱詰めして配るための「梱包材」で、機能そのものではありません。",
-          "tags": ["全体像", "分類"]
+          "tags": ["全体像", "分類"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "最初に1つだけ覚えるなら？",
           "a": "CLAUDE.md です。公式も「まず CLAUDE.md でプロジェクト規約を書き、困りごとが出たら他を足す」順番を勧めています。\n\nいきなり全部を使う必要はありません。",
-          "tags": ["CLAUDE.md", "入門"]
+          "tags": ["CLAUDE.md", "入門"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "機能を足すタイミングの目安は？",
           "a": "「同じ不満が2〜3回起きたら」が合図です。\n\n◆ 規約を2回間違えた → CLAUDE.md\n◆ 同じプロンプトを何度も打つ → スキル\n◆ ブラウザからデータを毎回コピー → MCP\n◆ 後で見ない出力で会話が埋まる → サブエージェント\n◆ 指示なしで毎回やらせたい → フック\n◆ 別リポジトリでも同じ設定が欲しい → プラグイン",
-          "tags": ["選び方", "きっかけ"]
+          "tags": ["選び方", "きっかけ"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "機能を増やしすぎると何が起きる？",
           "a": "コンテキスト（Claude が一度に読める量）を食います。\n\n量の問題だけでなく、ノイズが増えてスキルが正しく呼ばれない、規約を忘れる、といった精度低下も起きます。足すより削るほうが効くこともあります。",
-          "tags": ["コンテキスト", "注意"]
+          "tags": ["コンテキスト", "注意"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         }
       ]
     },
@@ -37,27 +46,37 @@
         {
           "q": "CLAUDE.md とは？",
           "a": "毎セッション開始時に自動で読み込まれるメモです。\n\nビルドコマンド、コーディング規約、「X は絶対しない」といった常に守ってほしいことを書きます。\n例：「npm ではなく pnpm を使う。コミット前にテストを走らせる。」",
-          "tags": ["CLAUDE.md", "メモリ"]
+          "tags": ["CLAUDE.md", "メモリ"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "CLAUDE.md はどれくらいの長さが適切？",
           "a": "200行以内が目安です。\n\n毎リクエストで読まれるため、長いほどコストもノイズも増えます。参照資料はスキルへ、特定ディレクトリ向けのルールは .claude/rules/ へ逃がします。/doctor で削減提案ももらえます。",
-          "tags": ["CLAUDE.md", "コンテキスト"]
+          "tags": ["CLAUDE.md", "コンテキスト"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": ".claude/rules/ は CLAUDE.md と何が違う？",
           "a": "パス（ファイルの場所）で読み込みを絞れる点です。\n\nフロントマターに paths を書くと、該当ファイルを扱うときだけ読まれます。言語別・ディレクトリ別のガイドラインに向いています。",
-          "tags": ["ルール", "CLAUDE.md"]
+          "tags": ["ルール", "CLAUDE.md"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "出力スタイルとは？",
           "a": "応答の口調・長さ・形式・役割を決める設定です。\n\nCLAUDE.md が「何を知っておくか」なのに対し、出力スタイルは「どう答えるか」。一度に有効なのは1つで、いつでも切り替えられます。組み込みの Concise（簡潔）スタイルもあります。",
-          "tags": ["出力スタイル"]
+          "tags": ["出力スタイル"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "CLAUDE.md に書けば必ず守られる？",
           "a": "いいえ。あくまで「お願い」です。\n\nCLAUDE.md もスキルも Claude が解釈する指示なので、破られることがあります。絶対に守らせたいこと（.env を編集させない等）はフックで強制します。",
-          "tags": ["CLAUDE.md", "フック", "注意"]
+          "tags": ["CLAUDE.md", "フック", "注意"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         }
       ]
     },
@@ -69,27 +88,37 @@
         {
           "q": "スキルとは？",
           "a": "知識・手順・指示を書いたマークダウンファイルです。\n\n/deploy のようにコマンドで呼ぶこともでき、Claude が「今これが要る」と判断して自動で読み込むこともあります。最も柔軟な拡張と位置づけられています。",
-          "tags": ["スキル"]
+          "tags": ["スキル"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "スキルにはどんな種類がある？",
           "a": "大きく2種類です。\n\n◆ 参照型：API スタイルガイドなど、作業中ずっと使う知識\n◆ アクション型：/deploy のように、特定の手順を実行させるもの",
-          "tags": ["スキル"]
+          "tags": ["スキル"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "スキルはコンテキストをどれくらい食う？",
           "a": "普段は名前と説明文だけ。呼ばれたときに全文が入ります。\n\ndisable-model-invocation: true を付けると、自分で呼ぶまで説明文すら読み込まれません。副作用のあるスキルはこれを付けておくと安全です。",
-          "tags": ["スキル", "コンテキスト"]
+          "tags": ["スキル", "コンテキスト"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "スキルが思ったときに呼ばれないのはなぜ？",
           "a": "Claude は説明文とタスクを照らし合わせて選んでいます。\n\n説明が曖昧だったり、他のスキルと重なっていたりすると、外したり誤選択したりします。確実に使いたいときは /名前 で直接呼びます。",
-          "tags": ["スキル", "トラブル"]
+          "tags": ["スキル", "トラブル"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "最初から入っているスキルはある？",
           "a": "あります。/code-review、/batch、/debug などがバンドルされています。\n\n/ を打つと一覧が出るので、まずはそこを眺めるのが早道です。",
-          "tags": ["スキル", "コマンド"]
+          "tags": ["スキル", "コマンド"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         }
       ]
     },
@@ -101,32 +130,44 @@
         {
           "q": "サブエージェントとは？",
           "a": "メインの会話とは別のコンテキストで動く作業員です。\n\n大量のファイルを読んでも、メインに返るのは要約だけ。会話がゴミで埋まるのを防げます。",
-          "tags": ["サブエージェント"]
+          "tags": ["サブエージェント"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "サブエージェントを使うべき場面は？",
           "a": "◆ たくさんのファイルを読む調査\n◆ 互いに独立した作業の並列実行\n◆ 途中経過を見なくていい作業\n◆ コンテキストが埋まりかけているとき\n\nただし起動ごとにゼロから状況を把握し直すので、小さな作業ではかえって高くつきます。",
-          "tags": ["サブエージェント", "選び方"]
+          "tags": ["サブエージェント", "選び方"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "動的ワークフローとは？",
           "a": "Claude が書いたスクリプトから、多数のサブエージェントをバックグラウンドで動かす仕組みです。\n\nコードベース全体の監査や大規模移行など、数体のサブエージェントでは足りない作業向け。別の一群に結果をクロスチェックさせることもできます。",
-          "tags": ["ワークフロー", "サブエージェント"]
+          "tags": ["ワークフロー", "サブエージェント"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "サブエージェントと動的ワークフローの違いは？",
           "a": "次に何をするかを決める主体が違います。\n\n◆ サブエージェント：Claude がターンごとに判断\n◆ 動的ワークフロー：スクリプトが決める\n\n小回りならサブエージェント、物量ならワークフロー、という感覚です。",
-          "tags": ["比較", "ワークフロー"]
+          "tags": ["比較", "ワークフロー"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "セッション間メッセージングとは？",
           "a": "自分が動かしている複数のセッション同士で、Claude がメッセージを受け渡す機能です。\n\n例：あるセッションの変更が、別セッションの作業の前提を壊すと警告する。",
-          "tags": ["セッション", "並列"]
+          "tags": ["セッション", "並列"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "複数の Claude を同時に動かす方法は他にもある？",
           "a": "いくつかあります。\n\n◆ エージェントチーム：タスク共有とメッセージで協調\n◆ エージェントビュー：多数のセッションを1画面で管理\n◆ worktree：git の作業ツリーを分けて並列セッション\n\n公式の「エージェントを並列実行する」ページに比較があります。",
-          "tags": ["並列", "エージェントチーム"]
+          "tags": ["並列", "エージェントチーム"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         }
       ]
     },
@@ -138,22 +179,30 @@
         {
           "q": "MCP とは？",
           "a": "Claude を外部サービスにつなぐための共通規格です。\n\nデータベースへのクエリ、Slack 投稿、ブラウザ操作などができるようになります。接続と認証はサーバー側が担当します。",
-          "tags": ["MCP"]
+          "tags": ["MCP"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "MCP サーバーをたくさん入れると重くなる？",
           "a": "以前ほどではありません。\n\n起動時に読むのはツール名だけで、詳しい仕様は使うときに取りに行きます（ツール検索がデフォルト有効）。/context all でツールごとのトークン量を確認できます。",
-          "tags": ["MCP", "コンテキスト"]
+          "tags": ["MCP", "コンテキスト"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "MCP とスキルはどう使い分ける？",
           "a": "役割が違うので、組み合わせて使います。\n\n◆ MCP：道具そのもの（DB につなぐ）\n◆ スキル：道具の使い方（スキーマやクエリの書き方）\n\n電動ドリルと、その取扱説明書のような関係です。",
-          "tags": ["比較", "MCP", "スキル"]
+          "tags": ["比較", "MCP", "スキル"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "コードインテリジェンスとは？",
           "a": "言語サーバー（LSP）につないで、定義ジャンプや型エラーの即時検出をさせる機能です。\n\nファイルを総なめする代わりにシンボルを直接引けるので、コンテキストはむしろ減ることがあります。言語別のプラグインを入れるまでは無効です。",
-          "tags": ["LSP", "コードインテリジェンス"]
+          "tags": ["LSP", "コードインテリジェンス"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         }
       ]
     },
@@ -165,22 +214,30 @@
         {
           "q": "フックとは？",
           "a": "特定のタイミングで自動実行される処理です。\n\nツール実行の前後、セッション開始、プロンプト送信などのイベントで、シェルコマンド、HTTP リクエスト、MCP ツール、プロンプト、サブエージェントを動かせます。",
-          "tags": ["フック"]
+          "tags": ["フック"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "フックとスキルの決定的な違いは？",
           "a": "Claude の判断を挟むかどうかです。\n\n◆ フック：イベントが来たら必ず動く。判断なし\n◆ スキル：Claude が読んで解釈する。結果は揺れる\n\n「毎回同じ方法で」ならフック、「状況に応じて考えて」ならスキル。",
-          "tags": ["比較", "フック", "スキル"]
+          "tags": ["比較", "フック", "スキル"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "フックの代表的な使い道は？",
           "a": "◆ ファイル編集後に lint やフォーマッタを走らせる\n◆ rm -rf のような危険なコマンドをブロック\n◆ 作業ログを残す\n◆ セッション終了時に通知を送る",
-          "tags": ["フック", "例"]
+          "tags": ["フック", "例"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "フックはコンテキストを消費する？",
           "a": "基本ゼロです。外部で実行されるためです。\n\nただし、フックが出力を返すとそれが会話に追加されます。lint のエラーを Claude に返して直させる、という使い方はこれを利用しています。",
-          "tags": ["フック", "コンテキスト"]
+          "tags": ["フック", "コンテキスト"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         }
       ]
     },
@@ -192,17 +249,23 @@
         {
           "q": "プラグインとは？",
           "a": "スキル、フック、サブエージェント、MCP サーバーを1つにまとめた、インストール可能な単位です。\n\n機能というより梱包の層。同じ設定を別のリポジトリや他人と共有したいときに使います。",
-          "tags": ["プラグイン"]
+          "tags": ["プラグイン"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "プラグインのスキルが自作スキルと名前でぶつかったら？",
           "a": "ぶつかりません。プラグインのスキルには /my-plugin:review のように名前空間が付くので、両方使えます。",
-          "tags": ["プラグイン", "スキル"]
+          "tags": ["プラグイン", "スキル"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "マーケットプレイスとは？",
           "a": "プラグインを集めて配布する場所です。自分やチームでプラグイン集をホストすることもできます。",
-          "tags": ["マーケットプレイス"]
+          "tags": ["マーケットプレイス"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         }
       ]
     },
@@ -214,12 +277,16 @@
         {
           "q": "同じ設定が個人とプロジェクトの両方にあったら？",
           "a": "機能によって扱いが違います。\n\n◆ CLAUDE.md とフック：全部が適用される\n◆ スキル・サブエージェント・MCP：1つだけ採用\n\nCLAUDE.md 同士が矛盾すると、どちらに従うか分からなくなります。内容を揃えておくのが無難です。",
-          "tags": ["優先順位", "設定"]
+          "tags": ["優先順位", "設定"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "同名のスキルやサブエージェントはどれが勝つ？",
           "a": "組織の管理設定があればそれが最優先。それ以外は次の通りです。\n\n◆ スキル：個人 > プロジェクト\n◆ サブエージェント：プロジェクト > 個人\n◆ MCP：このプロジェクトでの個人追加 > プロジェクト共有 > 全プロジェクト用\n\nスキルとサブエージェントで向きが逆なのが紛らわしいところです。",
-          "tags": ["優先順位", "スキル", "サブエージェント"]
+          "tags": ["優先順位", "スキル", "サブエージェント"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         }
       ]
     },
@@ -231,32 +298,44 @@
         {
           "q": "権限モードとは？",
           "a": "Claude が行動する前に確認を求めるかどうかを決める設定です。\n\nCLI では Shift+Tab で切り替えます。VS Code ではモード表示、デスクトップアプリではモード選択から。",
-          "tags": ["権限", "モード"]
+          "tags": ["権限", "モード"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "Claude の編集を取り消したい",
           "a": "チェックポイント機能があります。\n\nClaude の編集と会話を記録しておき、巻き戻したり要約したりできます。",
-          "tags": ["チェックポイント", "巻き戻し"]
+          "tags": ["チェックポイント", "巻き戻し"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "スマホから Claude Code を使える？",
           "a": "使えます。\n\n◆ クラウド版：ブラウザやスマホからセッションを開始し、結果の PR をレビュー\n◆ リモートコントロール：手元 PC のセッションを、スマホやブラウザから続行\n◆ Claude アプリ（iOS/Android）からタスクを開始・監視・指示",
-          "tags": ["モバイル", "リモート"]
+          "tags": ["モバイル", "リモート"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "定期的に何かを実行させたい",
           "a": "方法が3つあります。\n\n◆ クラウドのスケジュールタスク：スケジュール、API、GitHub イベントで起動（旧称 routines）\n◆ デスクトップアプリの定期タスク：毎朝のブリーフィングなど\n◆ セッション内の /loop や cron：繰り返し実行や一回限りのリマインダー",
-          "tags": ["スケジュール", "自動化"]
+          "tags": ["スケジュール", "自動化"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "ステータスラインはカスタマイズできる？",
           "a": "できます。コンテキスト使用量、コスト、git の状態などを表示させられます。",
-          "tags": ["ステータスライン", "UI"]
+          "tags": ["ステータスライン", "UI"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         },
         {
           "q": "プログラムから Claude Code を動かしたい",
           "a": "Agent SDK を使います。CLI、Python、TypeScript から実行でき、GitHub Actions や GitLab CI/CD への組み込みも用意されています。",
-          "tags": ["SDK", "CI"]
+          "tags": ["SDK", "CI"],
+          "checked": "2026-12-11",
+          "source": "https://code.claude.com/docs/ja/features-overview"
         }
       ]
     }

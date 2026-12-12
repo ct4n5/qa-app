@@ -45,6 +45,7 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -55,14 +56,28 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val book = QaRepository.load(this)
-        setContent { AppTheme { App(book) } }
+        val local = QaRepository.loadLocal(this)
+        setContent {
+            AppTheme {
+                var book by remember { mutableStateOf(local) }
+                val ctx = LocalContext.current.applicationContext
+                // 起動時に一度だけ GitHub の最新版を確認する。取れなければ手元の版のまま
+                LaunchedEffect(Unit) {
+                    withContext(Dispatchers.IO) { QaRepository.fetchRemote(ctx, book) }?.let { book = it }
+                }
+                App(book)
+            }
+        }
     }
 }
 
@@ -179,7 +194,9 @@ fun CategoryList(book: QaBook, onOpen: (String) -> Unit) {
         }
         item {
             Text(
-                "内容：${book.version} 時点の公式ドキュメントを要約\n${book.source}",
+                "データ：${book.updated} 更新（${book.origin.label}）\n" +
+                    "公式ドキュメントの要約です。確認日から${QaRepository.STALE_DAYS}日を過ぎた項目は「要再確認」と表示します。\n" +
+                    book.source,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 8.dp, bottom = 24.dp),
@@ -235,6 +252,8 @@ fun QaCard(item: QaItem, showCategory: Boolean, onTag: (String) -> Unit) {
                     Text("A. ", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.tertiary)
                     Text(item.a, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                 }
+                Spacer(Modifier.height(8.dp))
+                SourceLine(item)
                 if (item.tags.isNotEmpty()) {
                     Spacer(Modifier.height(8.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -244,6 +263,31 @@ fun QaCard(item: QaItem, showCategory: Boolean, onTag: (String) -> Unit) {
                     }
                 }
             }
+        }
+    }
+}
+
+/** 確認日と出典。古い項目は色を変えて目立たせる */
+@Composable
+fun SourceLine(item: QaItem) {
+    val stale = item.isStale()
+    val uri = LocalUriHandler.current
+    val dateText = if (item.checked.isEmpty()) "確認日：不明" else "確認日：${item.checked}"
+    Column {
+        Text(
+            if (stale) "$dateText（要再確認）" else dateText,
+            style = MaterialTheme.typography.labelSmall,
+            color = if (stale) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+            fontWeight = if (stale) FontWeight.Bold else FontWeight.Normal,
+        )
+        if (item.source.isNotEmpty()) {
+            Text(
+                "出典：${item.source}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary,
+                textDecoration = TextDecoration.Underline,
+                modifier = Modifier.clickable { runCatching { uri.openUri(item.source) } },
+            )
         }
     }
 }

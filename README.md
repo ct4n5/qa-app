@@ -21,15 +21,26 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 `local.properties` に `sdk.dir=/path/to/Android/sdk` が必要（Android Studio なら自動生成）。
 
 ## 内容の更新
-Q&A は `app/src/main/assets/qa.json` に分離してある。コードは触らずに JSON を書き換えて再ビルドすればよい。
+Q&A は `app/src/main/assets/qa.json` に分離してある。
+
+アプリは起動時に GitHub 上の同じファイル（main ブランチ）を取りに行き、手元より `updated` が新しければそれを使ってキャッシュする。取れないときは、キャッシュか同梱版のうち新しいほうを使う。つまり、JSON を main にマージすればアプリを作り直さなくても内容が更新される。
+ただし、取得するにはリポジトリが公開されている必要がある。
 
 ```
-{ "categories": [ { "id", "title", "summary", "items": [ { "q", "a", "tags": [] } ] } ] }
+{
+  "schema": 2,
+  "updated": "YYYY-MM-DD",        // データ全体の更新日。これが新しいときだけ端末側が差し替える
+  "source": "既定の出典URL",
+  "categories": [ { "id", "title", "summary",
+    "items": [ { "q", "a", "tags": [], "checked": "YYYY-MM-DD", "source": "出典URL" } ] } ]
+}
 ```
 
-元ネタ：https://code.claude.com/docs/ja/features-overview （2026-12 時点）
+- 項目を直したら、その項目の `checked` と全体の `updated` を更新する
+- `checked` から90日を過ぎた項目は、アプリ上で「要再確認」と赤く表示される
+- 形式チェック：`python3 scripts/validate_qa.py`（CI でも実行）
 
 ## 構成
-- `QaData.kt` … JSON 読み込みと検索
+- `QaData.kt` … JSON 読み込み・GitHub からの取得とキャッシュ・検索
 - `MainActivity.kt` … UI（Navigation ライブラリなし、状態で画面切替）
 - minSdk 26 / targetSdk 35 / AGP 8.7.3 / Kotlin 2.0.21 / Gradle 8.11.1
